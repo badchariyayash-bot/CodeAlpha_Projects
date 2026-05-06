@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Project Tool</title>
+  <style>
+    body { font-family: Arial; text-align:center; }
+    .box { display:inline-block; width:30%; vertical-align:top; }
+    .task { background:#ddd; margin:5px; padding:5px; }
+  </style>
+</head>
+<body>
+
+<h1>📊 Project Manager</h1>
+
+<input id="task" placeholder="New Task">
+<button onclick="addTask()">Add</button>
+
+<div class="box">
+  <h3>To Do</h3>
+  <div id="todo"></div>
+</div>
+
+<div class="box">
+  <h3>In Progress</h3>
+  <div id="progress"></div>
+</div>
+
+<div class="box">
+  <h3>Done</h3>
+  <div id="done"></div>
+</div>
+
+<script>
+let tasks = [];
+
+function addTask(){
+  let t = document.getElementById("task").value;
+  tasks.push({text:t, status:"todo"});
+  show();
+}
+
+function show(){
+  let todo="", prog="", done="";
+
+  tasks.forEach((t,i)=>{
+    let html = `<div class="task">
+      ${t.text}<br>
+      <button onclick="move(${i})">➡️</button>
+    </div>`;
+
+    if(t.status=="todo") todo+=html;
+    else if(t.status=="progress") prog+=html;
+    else done+=html;
+  });
+
+  document.getElementById("todo").innerHTML = todo;
+  document.getElementById("progress").innerHTML = prog;
+  document.getElementById("done").innerHTML = done;
+}
+
+function move(i){
+  if(tasks[i].status=="todo") tasks[i].status="progress";
+  else if(tasks[i].status=="progress") tasks[i].status="done";
+  show();
+}
+</script>
+
+</body>
+</html>

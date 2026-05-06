@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>My Shop</title>
+  <style>
+    body {
+      font-family: Arial;
+      background: #f5f5f5;
+      text-align: center;
+    }
+    h1 {
+      background: black;
+      color: white;
+      padding: 10px;
+    }
+    .products {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .card {
+      background: white;
+      padding: 10px;
+      margin: 10px;
+      width: 150px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px gray;
+    }
+    button {
+      background: green;
+      color: white;
+      border: none;
+      padding: 5px;
+      margin-top: 5px;
+      cursor: pointer;
+    }
+    #cart {
+      background: white;
+      margin: 20px;
+      padding: 10px;
+      border-radius: 10px;
+    }
+  </style>
+</head>
+
+<body>
+
+<h1>🛒 My E-Commerce Store</h1>
+
+<div class="products" id="products"></div>
+
+<h2>🧺 Cart</h2>
+<div id="cart"></div>
+
+<h3>Total: ₹<span id="total">0</span></h3>
+
+<script>
+
+const products = [
+  {name: "Shirt", price: 500},
+  {name: "Shoes", price: 1200},
+  {name: "Watch", price: 800},
+  {name: "Bag", price: 600}
+];
+
+let cart = [];
+
+function showProducts() {
+  let html = "";
+  products.forEach((p, i) => {
+    html += `
+    <div class="card">
+      <h3>${p.name}</h3>
+      <p>₹${p.price}</p>
+      <button onclick="addToCart(${i})">Add to Cart</button>
+    </div>`;
+  });
+  document.getElementById("products").innerHTML = html;
+}
+
+function addToCart(i) {
+  cart.push(products[i]);
+  updateCart();
+}
+
+function updateCart() {
+  let html = "";
+  let total = 0;
+
+  cart.forEach((item, i) => {
+    total += item.price;
+    html += `<p>${item.name} - ₹${item.price}
+    <button onclick="removeItem(${i})">❌</button></p>`;
+  });
+
+  document.getElementById("cart").innerHTML = html;
+  document.getElementById("total").innerText = total;
+}
+
+function removeItem(i) {
+  cart.splice(i, 1);
+  updateCart();
+}
+
+showProducts();
+
+</script>
+
+</body>
+</html>

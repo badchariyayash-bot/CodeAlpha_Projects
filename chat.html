@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Chat App</title>
+  <style>
+    body { font-family: Arial; text-align:center; }
+    #chat { height:200px; overflow:auto; border:1px solid black; margin:10px; }
+  </style>
+</head>
+<body>
+
+<h1>💬 Chat App</h1>
+
+<input id="name" placeholder="Your name"><br><br>
+
+<div id="chat"></div>
+
+<input id="msg" placeholder="Type message">
+<button onclick="send()">Send</button>
+
+<script>
+let messages = JSON.parse(localStorage.getItem("chat")) || [];
+
+function send(){
+  let name = document.getElementById("name").value;
+  let msg = document.getElementById("msg").value;
+
+  if(name=="" || msg=="") return;
+
+  messages.push(`${name}: ${msg}`);
+  localStorage.setItem("chat", JSON.stringify(messages));
+  show();
+}
+
+function show(){
+  let html = "";
+  messages.forEach(m=>{
+    html += `<p>${m}</p>`;
+  });
+  document.getElementById("chat").innerHTML = html;
+}
+
+show();
+</script>
+
+</body>
+</html>
